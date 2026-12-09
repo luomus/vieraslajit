@@ -35,9 +35,6 @@ export class SelectSortOrderComponent implements OnInit, OnDestroy {
                 case 'fi':
                     this.sortOrders = ['observations', 'taxonomic', 'finnish_name', 'scientific_name']
                     break;
-                case 'en':
-                    this.sortOrders = ['observations', 'taxonomic', 'vernacularName.en', 'scientific_name']
-                    break;
                 case 'sv':
                     this.sortOrders = ['observations', 'taxonomic', 'vernacularName.sv', 'scientific_name']
                     break;

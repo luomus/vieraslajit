@@ -10,7 +10,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { environment } from 'environments/environment';
 import { interval } from 'rxjs';
 import { filter, first } from 'rxjs/operators';
-import { getLanguageFromLocalStorage } from './local-storage';
+import { getLanguageFromLocalStorage, setLanguageInLocalStorage } from './local-storage';
 
 /**
  * Main component that acts as a container for navigation, content and footer.
@@ -67,9 +67,9 @@ export class AppComponent implements OnInit {
     });
 
     /**
-    * Use English if translation is not found
+    * Use Finnish if translation is not found
     */
-    translate.setDefaultLang('en');
+    translate.setDefaultLang('fi');
 
     this.translate.onLangChange.subscribe((e: LangChangeEvent) => {
       if (isPlatformBrowser(this.platformId)) {
@@ -79,9 +79,14 @@ export class AppComponent implements OnInit {
 
     /**
     * User's language choice is stored in localStorage, if language is not found
-    * then use Finnish
+    * or is no longer supported (e.g. English) then use Finnish
     */
-    translate.use(getLanguageFromLocalStorage() ?? 'fi');
+    const storedLang = getLanguageFromLocalStorage();
+    const lang = storedLang === 'fi' || storedLang === 'sv' ? storedLang : 'fi';
+    if (storedLang !== null && storedLang !== lang) {
+      setLanguageInLocalStorage(lang);
+    }
+    translate.use(lang);
 
     if (UserService.getPersonToken()) {
       userService.updateUserProperties();
