@@ -17,7 +17,7 @@ import { Title, Meta } from '@angular/platform-browser';
 import { environment } from 'environments/environment';
 import { getLanguageFromLocalStorage } from 'app/local-storage';
 
-type Lang = 'fi' | 'sv' | 'en';
+type Lang = 'fi' | 'sv';
 
 @Component({
     selector: 'vrs-form',

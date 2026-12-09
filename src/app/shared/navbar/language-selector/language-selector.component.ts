@@ -1,7 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { take, map } from 'rxjs/operators';
 import { Location } from '@angular/common';
 import { setLanguageInLocalStorage } from 'app/local-storage';
 
@@ -10,7 +9,7 @@ import { setLanguageInLocalStorage } from 'app/local-storage';
   templateUrl: './language-selector.component.html',
   styleUrls: ['./language-selector.component.scss']
 })
-export class LanguageSelectorComponent implements OnInit {
+export class LanguageSelectorComponent {
   constructor(
     public translate: TranslateService,
     private router: Router,
@@ -27,8 +26,4 @@ export class LanguageSelectorComponent implements OnInit {
       ["reload/" + path],
       {queryParams: this.route.snapshot.queryParams, skipLocationChange: true});
   }
-
-  ngOnInit() {
-  }
-
 }

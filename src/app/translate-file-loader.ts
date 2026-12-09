@@ -3,7 +3,6 @@ import { Observable, of as ObservableOf } from 'rxjs';
 
 export class TranslateFileLoader implements TranslateLoader {
   private translations = {
-    'en': require('../assets/i18n/en.json'),
     'fi': require('../assets/i18n/fi.json'),
     'sv': require('../assets/i18n/sv.json'),
   };
