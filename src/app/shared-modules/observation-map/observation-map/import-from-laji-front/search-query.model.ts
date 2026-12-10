@@ -82,7 +82,10 @@ export class SearchQuery {
     'useIdentificationAnnotations',
     'includeSubTaxa',
     'annotated',
-    'needsCheck'
+    'needsCheck',
+    'selfAsEditor',
+    'selfAsObserver',
+    'selfAsEditorOrObserver'
   ];
 
   numericTypes = [
