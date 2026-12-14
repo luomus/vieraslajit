@@ -1,5 +1,4 @@
-import { Injectable, EventEmitter, Inject, PLATFORM_ID } from "@angular/core";
-import { Observable } from "rxjs";
+import { Injectable, EventEmitter, Inject, NgZone, PLATFORM_ID } from "@angular/core";
 import { DOCUMENT, isPlatformBrowser } from "@angular/common";
 
 export enum LoadingEvent {
@@ -15,17 +14,26 @@ export class LoaderService {
 
     constructor(
         @Inject(DOCUMENT) private document: Document,
-        @Inject(PLATFORM_ID) private platformId: object
+        @Inject(PLATFORM_ID) private platformId: object,
+        private ngZone: NgZone
     ) {
         if (isPlatformBrowser(this.platformId)) {
-            window.setInterval(() => {
-                Object.entries(this.ttls).forEach(([key, ttl]) => {
-                    this.ttls[key] = ttl - 1;
-                    if (ttl <= 0) {
-                        this.complete(key);
+            this.ngZone.runOutsideAngular(() => {
+                window.setInterval(() => {
+                    if (Object.keys(this.ttls).length === 0) {
+                        return;
                     }
-                });
-            }, 1000);
+                    this.ngZone.run(() => {
+                        Object.entries(this.ttls).forEach(([key, ttl]) => {
+                            console.log(`Loader ${key} TTL: ${ttl}`);
+                            this.ttls[Number(key)] = ttl - 1;
+                            if (ttl <= 0) {
+                                this.complete(key);
+                            }
+                        });
+                    });
+                }, 1000);
+            });
         }
     }
 

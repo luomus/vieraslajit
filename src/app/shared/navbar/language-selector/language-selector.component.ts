@@ -18,8 +18,8 @@ export class LanguageSelectorComponent {
   ) {}
 
   switchLanguage(language: string) {
-    this.translate.use(language);
     setLanguageInLocalStorage(language);
+    this.translate.use(language);
 
     const path = this.location.path().split('?')[0]
     this.router.navigate(
