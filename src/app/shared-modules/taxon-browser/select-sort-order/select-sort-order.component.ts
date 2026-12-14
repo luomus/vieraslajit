@@ -3,7 +3,7 @@ import { Observable, Subject } from "rxjs";
 import { TranslateService } from "@ngx-translate/core";
 import { startWith, map } from "rxjs/operators";
 
-export type SortOrder = 'observations' | 'taxonomic' | 'finnish_name' | 'scientific_name' | 'vernacularName.en' | 'vernacularName.sv'
+export type SortOrder = 'observations' | 'taxonomic' | 'finnishName' | 'scientificName' | 'vernacularName.en' | 'vernacularName.sv'
 
 @Component({
     selector: 'vrs-select-sort-order',
@@ -13,7 +13,7 @@ export type SortOrder = 'observations' | 'taxonomic' | 'finnish_name' | 'scienti
 export class SelectSortOrderComponent implements OnInit, OnDestroy {
     @ViewChild('title', { static:false }) titleRef: ElementRef;
     @ViewChild('dropdown', { static: false }) dropdownRef: ElementRef;
-    sortOrders: SortOrder[] = ['observations', 'taxonomic', 'finnish_name', 'scientific_name'];
+    sortOrders: SortOrder[] = ['observations', 'taxonomic', 'finnishName', 'scientificName'];
     menuOpen = false;
     @Input() current: SortOrder = 'observations';
     private sorted$ = new Subject<SortOrder>();
@@ -33,10 +33,10 @@ export class SelectSortOrderComponent implements OnInit, OnDestroy {
         ).subscribe(lang => {
             switch (lang) {
                 case 'fi':
-                    this.sortOrders = ['observations', 'taxonomic', 'finnish_name', 'scientific_name']
+                    this.sortOrders = ['observations', 'taxonomic', 'finnishName', 'scientificName']
                     break;
                 case 'sv':
-                    this.sortOrders = ['observations', 'taxonomic', 'vernacularName.sv', 'scientific_name']
+                    this.sortOrders = ['observations', 'taxonomic', 'vernacularName.sv', 'scientificName']
                     break;
             }
         });
