@@ -20,6 +20,7 @@ import { StateService } from './state.service';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
 import { LoaderInterceptor } from './shared/interceptor/loader-interceptor';
+import { InvalidTokenInterceptor } from './shared/interceptor/invalid-token.interceptor';
 import { TranslateFileLoader } from './translate-file-loader';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -64,6 +65,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     Title,
     { provide: LOCALE_ID, useValue: 'fi' },
     {provide: HTTP_INTERCEPTORS, useClass: LoaderInterceptor, multi: true},
+    {provide: HTTP_INTERCEPTORS, useClass: InvalidTokenInterceptor, multi: true},
   ],
   bootstrap: [AppComponent]
 })
