@@ -44,11 +44,17 @@ export function app() {
   // server.get('/api/**', (req, res) => { });
   // Serve static files from /browser
   server.get('*.*', express.static(distFolder, {
-    maxAge: '1y'
+    maxAge: '1y',
+    setHeaders: (res, path) => {
+      if (path.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-store');
+      }
+    }
   }));
 
   // All regular routes use the Universal engine
   server.get('*', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
     res.render(indexHtml, { req, providers: [{ provide: APP_BASE_HREF, useValue: req.baseUrl }] });
   });
 
