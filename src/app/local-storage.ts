@@ -14,3 +14,7 @@ export const getPersonTokenFromLocalStorage = () => {
 export const setPersonTokenInLocalStorage = (token: string) => {
   window.localStorage.setItem("token", token);
 }
+
+export const removePersonTokenFromLocalStorage = () => {
+  window.localStorage.removeItem("token");
+}

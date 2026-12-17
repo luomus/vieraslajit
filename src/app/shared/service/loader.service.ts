@@ -25,7 +25,6 @@ export class LoaderService {
                     }
                     this.ngZone.run(() => {
                         Object.entries(this.ttls).forEach(([key, ttl]) => {
-                            console.log(`Loader ${key} TTL: ${ttl}`);
                             this.ttls[Number(key)] = ttl - 1;
                             if (ttl <= 0) {
                                 this.complete(key);

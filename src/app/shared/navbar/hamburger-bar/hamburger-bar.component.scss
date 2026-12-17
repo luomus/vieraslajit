@@ -78,11 +78,10 @@ nav {
 
 .translate-left {
     transform: translateX(-100vw);
-    transition-duration: 500ms;
 }
 
 .translation-base {
-    transition: transform 500ms ease-out;
+    transition: transform 250ms ease-out;
 }
 
 .submenu {
